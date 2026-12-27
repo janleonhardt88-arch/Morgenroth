@@ -2229,6 +2229,11 @@ function neuerStand() { const { leicht, schwer, selbst, taktik=0 } = stand; for 
 function laden(quelle=LAGER) {
   try {
     const s = JSON.parse(localStorage.getItem(quelle)); if (!s || !s.stufe || (s.raum && !Raeume[s.raum])) return false; Object.assign(stand, NEU(), s);
+    // Previous releases had no discovery log. Cleared roads had visible signs.
+    if(!Array.isArray(stand.notiz.doerfer)){
+      for(const [id,region] of Object.entries(rast8))if(stand.geschafft[id])dorfMerken(region);
+    }
+    stand.rueckweg=s.rueckweg??null;
     if (!s.fassung) { // Stand aus der ersten Fassung: Punkte zurück, Waffen und Splitter nach geschafften Räumen
       stand.punkte += stand.zeichen.length; stand.zeichen = []; delete stand.schaerfe; stand.waffen = ['lang', ...WAFFENFOLGE.filter(w => Erwachen[w] && s.geschafft[Erwachen[w].raum] && Erwachen[w].raum < 5)]; if (!stand.waffen.includes(stand.waffe)) stand.waffen.push(stand.waffe);
       if (s.geschafft[1]) stand.werkzeug = stand.kiste[1] = 1; stand.splitter = Object.keys(s.geschafft).length * 3; if (s.sieg) { stand.kronen = 1; stand.ruht = { 5: 1 }; stand.raum = 5; }
@@ -2419,7 +2424,7 @@ const Ton = (() => {
       const scene={27:'becher',54:'ritter',56:'flut',57:'grat',58:'rippen',59:'esse',60:'wagen',61:'sturm',62:'wind',63:'grat',64:'zuflucht',65:'still',66:'flug',67:'sturm'}[W.id];
       return [scene||(W.id>=53&&W.id<68?'fund':'still')];
     }
-    if(imDorf8())return [beiSchmied8()?'wagen':beimOrt(1)?'markt':beimOrt(2)?'becher':['fund','wald','rippen','esse','zuflucht','wache'][rast8[W.id]]]; if (!W.held) return ['titel']; const B = W.gegner.find(e => e.regel.boss && !e.tot && !e.schlaeft); if(B){
+    if(imDorf8())return [beiSchmied8()?'wagen':beimOrt(1)?'markt':beimOrt(2)?'becher':['fund','wald','rippen','esse','zuflucht','wache'][gassenRand().region]]; if (!W.held) return ['titel']; const B = W.gegner.find(e => e.regel.boss && !e.tot && !e.schlaeft); if(B){
       const cue={grauflut:'flut',kohlenherz:'asche',stillwind:'wind',morgenrot:B.abschnitt===3?'krone':'finale'}[B.art];
       return [DATEN.musik[cue]?cue:B.regel.musik||'drache'];
     }
@@ -6496,7 +6501,7 @@ const orte8=[
  [_s('Schmiededorf'),'Smiths’ Village'],['Winterdorf','Winterhaven'],['Rotwacht','Redwatch']
 ];
 const rast8={1:0,53:1,55:1,6:2,7:2,58:2,59:3,15:3,40:3,18:4,20:4,46:4,48:5,24:5,26:5,27:5};
-const dorfFrei8=()=>rast8[W.id]!=null&&W.offen&&W.tafel&&!W.ziel&&!W.gewaehlt&&!Szene.an&&!imKampf()&&W.held?.hp>0;
+const dorfFrei8=()=>!!(W.rk?.gasse?.besuch||rast8[W.id]!=null&&W.offen&&W.tafel)&&!W.ziel&&!W.gewaehlt&&!Szene.an&&!imKampf()&&W.held?.hp>0;
 const imDorf8=()=>dorfFrei8()&&!!W.rk?.gasse;
 const beimOrt=i=>imDorf8()&&W.rk.gasse.dienst===i&&Math.abs(W.rk.gasse.h.x-W.rk.gasse.stellen[i])<64;
 const beiSchmied8=()=>beimOrt(0);
@@ -6533,7 +6538,9 @@ function ruhen8(){
  const msg=$('#nachricht8');
  try{
    const o=fliegt();
-   const record=JSON.stringify({...stand,raum:W.id,leben:maxLeben(),glut:glutMax(),gasthaus8:true,
+   const besuch=gassenRand().besuch;
+   const rueckweg=besuch?{region:gassenRand().region,x:W.held.x,y:W.held.y,tafel:!!W.tafel}:null;
+   const record=JSON.stringify({...stand,rueckweg,raum:W.id,leben:maxLeben(),glut:glutMax(),gasthaus8:true,
      splitter:stand.splitter+o.splitter,kronen:stand.kronen+o.krone,nachEp:(stand.nachEp||0)+o.ep});
    localStorage.setItem(LAGER,record);
    W.held.hp=stand.leben=maxLeben();stand.glut=glutMax();
@@ -6900,9 +6907,14 @@ function lichtflug9(g,h){
 
 
 // A fork on the cleared road. Keep the combat room intact while Veit crosses the village.
-const dorfName=()=>kt(...orte8[rast8[W.id]]);
+const dorfName=(region=rast8[W.id])=>kt(...orte8[region]);
+function dorfMerken(region){
+ const liste=stand.notiz.doerfer??=[];
+ if(!liste.includes(region))liste.push(region);
+}
 const dorfStelle=()=>sichereStelle(W.raum.b-180,226,14);
 function dorfAbzweig(){
+ dorfMerken(rast8[W.id]);
  const r=W.rk,bar=$('#wahl'),list=$('#wahlwege');
  r.pfad=dorfStelle();
  const [x,y]=r.pfad;
@@ -6935,18 +6947,21 @@ const dorfText=[
  ['Draußen am Pass verschluckt der Schnee jeden Ton.','Snow swallows every sound up on the pass.'],
  ['Heute bleibt das Tor bis zum letzten Heimkehrer offen.','The gate stays open until everyone is home.']
 ];
-function dorfEin(rast=false){
- if(!dorfFrei8()||imDorf8())return;
- const region=rast8[W.id],stellen=dorfFiguren[region];
+function dorfEin(rast=false,ziel=null){
+ const besuch=ziel!==null;
+ if(imDorf8()||W.ziel||Szene.an||imKampf()||!(W.held?.hp>0))return;
+ if(besuch?!bekannteOrte().includes(ziel):!dorfFrei8())return;
+ const region=ziel??rast8[W.id],stellen=dorfFiguren[region];
+ dorfMerken(region);
  W.rk.zumDorf=null;W.rk.frei=false;
  const h=heldNeu(rast?stellen[2]-46:106,298);
  Object.assign(h,{scheide:18,frieden:75,links:false,hp:W.held.hp});
- const d=W.rk.gasse={region,stellen,h,t:0,dienst:null,ziel:null,leute:[],sagt:0};
+ const d=W.rk.gasse={region,besuch,stellen,h,t:0,dienst:null,ziel:null,leute:[],sagt:0};
  Anzeige.wegeZu();Eingabe.leeren();Eingabe.stick=null;Eingabe.stickBild();
  for(const id of ['#text','#fund','#ort'])$(id).classList.remove('da');
  const el=$('#gasse');el.hidden=false;el.replaceChildren();document.body.classList.add('dorf8');
- el.append(bau('strong',{id:'ort8',textContent:dorfName()}),bau('span',{id:'rede',hidden:true,role:'status'}));
- const weg=wegeJetzt()[0];
+ el.append(bau('strong',{id:'ort8',textContent:dorfName(region)+(besuch?'  ·  ↩ '+W.raum.name:'')}),bau('span',{id:'rede',hidden:true,role:'status'}));
+ const weg=besuch?{t:W.raum.name}:wegeJetzt()[0];
  const labels=[kt('Schmied','Smith'),kt('Tränke','Potions'),kt('Gasthaus','Inn'),kt(_s('Zurück'),'Back'),weg?.t||kt('Ausgang','Exit')];
  d.knopf=labels.map((label,i)=>{
    const b=bau('button',{id:['schmied8','handel8','wirt8','rueckweg','weiterweg'][i],textContent:i===3?'←':i===4?'→':label,onclick:()=>dorfZiel(i)});
@@ -6956,17 +6971,22 @@ function dorfEin(rast=false){
  });
  if(!weg)d.knopf[4].hidden=true;
  $('#licht9').hidden=!motteFrei9();$('#licht9').refresh();
- if(region===0&&!rast&&!wenigBewegung.matches){
+ if(region===0&&!besuch&&!rast&&!wenigBewegung.matches){
    d.fahrt={bild:4,t:0,dauer:100};document.body.classList.add('unterwegs');
  }
  dorfLeute(d);dorfKamera(d);klang('wahl');
 }
 function dorfAus(rechts){
- const next=rechts&&wegeJetzt()[0];
+ // A visit from the pause menu has exactly one return road, even after loading.
+ const besuch=gassenRand().besuch;
+ const next=!besuch&&rechts&&wegeJetzt()[0];
  if(next)W.rk.abreise=gassenRand();
  dorfZu8();W.hand=20;Eingabe.leeren();W.rk.frei=false;
  if(next){W.gewaehlt=next;gehWeg(next)}
- else{W.rk.vomDorf=true;W.blende=16;Anzeige.wegeAuf();W.rk.frei=false}
+ else{
+   W.blende=16;
+   if(W.tafel){W.rk.vomDorf=true;Anzeige.wegeAuf();W.rk.frei=false}
+ }
 }
 function dorfLeute(d){
  const t=d.t;
@@ -7311,6 +7331,84 @@ function reiseBild(g,f){
 document.head.append(bau('style',{textContent:'.unterwegs .kn,.unterwegs #gasse,.unterwegs #ort,.unterwegs #text{visibility:hidden!important}'}));
 
 
+// A known road unlocks a destination, never the services themselves.
+const bekannteOrte=()=>orte8.map((_,i)=>i).filter(i=>stand.notiz.doerfer?.includes(i));
+function dorfReiseMoeglich(){
+ return W.held?.hp>0&&!W.ziel&&!Szene.an&&!imDorf8()&&!W.halt;
+}
+function rueckreise(region){
+ if(!dorfReiseMoeglich()||!bekannteOrte().includes(region)||!W.pause||Anzeige.ps!=='doerfer')return;
+ const reise=()=>{
+   if(!dorfReiseMoeglich())return;
+   Menue.zeit=0;Anzeige.zurueck();
+   // Retreat uses the same encounter boundary as a retry. Never save a half-dead boss.
+   if(imKampf()){stand.leben=W.held.hp;betrete(W.id)}
+   W.gewaehlt=null;
+   dorfEin(false,region);
+ };
+ if(imKampf())return frage7(dorfName(region),
+   kt('Bei deiner Rückkehr beginnt dieser Kampf von vorn. Geschaffte Abschnitte bleiben erhalten.',
+      'This encounter will restart when you return. Cleared sections stay cleared.'),
+   kt('Rückzug','Retreat'),reise);
+ reise();
+}
+(()=>{
+ const label=kt('Dörfer','Villages');
+ const button=bau('button',{id:'dorfReise',hidden:true,onclick:liste},
+   bau('img',{src:DATEN.bilder['gold7-3'],alt:''}),bau('span',{textContent:label}));
+ $('#ps-haupt').append(button);
+ const pane=bau('div',{id:'ps-doerfer',className:'pseite',hidden:true});
+ $('#pause').append(pane);
+ const pause=Anzeige.pause;
+ Anzeige.pause=function(an){
+   if(an){
+     button.hidden=imDorf8()||!bekannteOrte().length;
+     button.disabled=!dorfReiseMoeglich();
+   }
+   pause.call(this,an);
+   if(an&&imDorf8()){
+     const region=gassenRand().region;
+     $('#pwo').textContent=dorfName(region);
+     $('#pheld').style.setProperty('--ort6','url("'+DATEN.bilder['gasse'+region]+'")');
+   }
+ };
+ function liste(){
+   if(!dorfReiseMoeglich())return;
+   const grid=bau('section');
+   for(const i of bekannteOrte()){
+     const b=bau('button',{onclick:()=>rueckreise(i)},bau('span',{textContent:dorfName(i)}));
+     b.dataset.ort=i;b.style.backgroundImage='url("'+DATEN.bilder['gasse'+i]+'")';
+     grid.append(b);
+   }
+   const back=bau('button',{textContent:kt(_s('Zurück'),'Back'),onclick:()=>Anzeige.pseite('haupt')});
+   pane.replaceChildren(bau('header',{},bau('h2',{textContent:label}),back),grid,
+     bau('small',{textContent:kt('Beide Dorfausgänge führen zurück nach ','Both village exits return to ')+W.raum.name+'.'}));
+   Anzeige.pseite('doerfer');
+   Menue.setze($('#pause'),grid.firstElementChild);
+ }
+ document.head.append(bau('style',{textContent:`
+ #pause #ps-haupt:has(#dorfReise:not([hidden])) #pheld{grid-row:1;min-height:0}
+ #pause #ps-haupt:has(#dorfReise:not([hidden])) #pbild{height:min(29vh,17vw,184px)}
+ #pause #dorfReise:not([hidden]){grid-column:1;grid-row:2;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:clamp(14px,4vh,20px);padding:2px}
+ #dorfReise img{width:clamp(25px,7vh,38px);height:clamp(25px,7vh,38px);object-fit:contain}
+ #pause #ps-doerfer{width:min(92vw,880px);gap:3vh}
+ #ps-doerfer header{width:100%;display:flex;justify-content:space-between;align-items:center}
+ #ps-doerfer h2{margin:0;color:#ffdf99;font-size:clamp(19px,6vh,30px)}
+ #pause #ps-doerfer header button{min-height:44px;padding:4px 16px}
+ #ps-doerfer section{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:2vmin}
+ #pause #ps-doerfer section button{min-width:0;height:min(27vh,160px);padding:0;display:flex;align-items:end;justify-content:center;background-size:cover;background-position:center 65%;overflow:hidden;border:1px solid #b98f54}
+ #pause #ps-doerfer section button.mark{outline:2px solid #ffe4a3;outline-offset:1px}
+ #ps-doerfer section:has(>button:only-child){grid-template-columns:1fr}
+ #ps-doerfer section:has(>button:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+ #pause #ps-doerfer section button:only-child{height:min(40vh,220px)}
+ #ps-doerfer section span{width:100%;padding:1vh 0;background:#101c29ee;color:#fff4ce;font-size:clamp(14px,4.4vh,21px)}
+ #ps-doerfer small{color:#fff4ce;font-size:clamp(13px,3.8vh,19px)}
+ .dorf8 :is(#text,#fund,#ort){visibility:hidden}
+ .dorf8 #ort8{max-width:76vw}
+ `}));
+})();
+
+
 const Flaeche = $('#bild'), G2 = Flaeche.getContext('2d');
 function mass() { const p = devicePixelRatio || 1, b = innerWidth * p, h = innerHeight * p, k = Math.max(1, Math.round(h / 360), Math.ceil(b / 960), Math.ceil(h / 540)); W.vb = Math.min(960, Math.ceil(b / k)); W.vhoehe = Math.min(540, Math.ceil(h / k)); Flaeche.width = W.vb; Flaeche.height = W.vhoehe; Flaeche.style.width = W.vb * k / p + 'px'; Flaeche.style.height = W.vhoehe * k / p + 'px'; W.randL = 12 + Math.ceil((parseFloat(getComputedStyle(document.body).getPropertyValue('--sl')) || 0) * p / k); const hoch = innerHeight > innerWidth, v = $('#szfilm'); document.body.classList.toggle('hoch', hoch); if (Szene.an && !v.hidden) hoch && Eingabe.touch ? v.pause() : v.ended || v.play().catch(() => {}); if (W.held) { W.kamX = klemm(W.kamX, 0, W.raum.b - W.vb); W.kamY = klemm(W.kamY, 0, 540 - W.vhoehe); } }
 let letzt = 0, rest = 0;
@@ -7321,7 +7419,16 @@ function los(neu) { Ton.start(); Ton.wach(); if(neu)neuerStand(); else {
     if(!laden())return;
     if(titelGrad7)Object.assign(stand,{leicht,schwer});
   } W.zaehl = {}; W.pause = false; $('#titel').hidden = true; $('#schluss').hidden = true; saat = (Date.now() & 0xffffff) | 1; betrete(stand.raum);
-  if(!neu&&stand.gasthaus8&&W.offen&&rast8[W.id]!=null){
+  if(!neu&&stand.gasthaus8&&stand.rueckweg&&bekannteOrte().includes(stand.rueckweg.region)){
+    const r=stand.rueckweg;
+    if(Number.isFinite(r.x)&&Number.isFinite(r.y)&&passt(r.x,r.y,W.held.fr)){
+      Object.assign(W.held,{x:r.x,y:r.y});
+      W.kamX=klemm(r.x-W.vb/2,0,W.raum.b-W.vb);
+      W.kamY=klemm(r.y-W.vhoehe/2,0,540-W.vhoehe);
+    }
+    W.tafel=W.offen&&r.tafel?1:0;
+    dorfEin(true,r.region);
+  }else if(!neu&&stand.gasthaus8&&W.offen&&rast8[W.id]!=null){
     const [x,y]=dorfStelle();
     Object.assign(W.held,{x,y});
     W.kamX=klemm(x-W.vb/2,0,W.raum.b-W.vb);
@@ -7335,13 +7442,13 @@ const neuesSpiel = () => { W.halt = 1; /* der alte Stand bleibt, bis der Vorspan
   const woher = Sprache.woher(), logo = woher ? $('#logo').remove() : Logo.zeig(); neuerStand(); await bilderLaden(DATEN); mass(); addEventListener('resize', mass); Eingabe.start(); const grob = matchMedia('(pointer:coarse)').matches, da = laden(); $('#weiter').hidden = !da; if (!da) stand.leicht = grob;
   W.test = 1; const alt = JSON.parse(JSON.stringify(stand)); betrete(1); W.test = 0; for (const k in stand) delete stand[k]; Object.assign(stand, alt); W.gegner = []; clearTimeout(Anzeige.tt); $('#text').classList.remove('da'); $('#ort').classList.remove('da'); if (grob) Eingabe.touch = true; Eingabe.zeig(); Anzeige.einst();
   const an = (q, f) => { $(q).onclick = f; }, leicht = () => { gradWechsel(); Anzeige.einst(); };
-  sicherStart7(da); an('#neu', neuFragen7); an('#weiter', () => { los(false); kleideVor(); hilfe(); }); an('#nochmal', neuFragen7); an('#bleiben', () => { $('#schluss').hidden = true; W.pause = false; }); an('#ton', () => tonKnopf()); an('#musik', () => tonKnopf('musik')); an('#leicht', leicht); an('#leicht0', () => {titelGrad7=true;leicht();}); an('#sprache', Sprache.tausch); an('#sprache0', Sprache.tausch); an('#laufen', () => { stand.selbst = !stand.selbst; W.zielE=null;W.zielFest=0;Eingabe.stick=null; Eingabe.stickBild(); Eingabe.zeig(); W.tafel = 0; Anzeige.wegeZu(); Anzeige.still(); Anzeige.einst(); }); an('#pbaum', () => Anzeige.baum()); an('#pausr', () => Anzeige.ausr());
+  sicherStart7(da); an('#neu', neuFragen7); an('#weiter', () => { los(false); kleideVor(); hilfe(); }); an('#nochmal', neuFragen7); an('#bleiben', () => { $('#schluss').hidden = true; W.pause = false; }); an('#ton', () => tonKnopf()); an('#musik', () => tonKnopf('musik')); an('#leicht', leicht); an('#leicht0', () => {titelGrad7=true;leicht();}); an('#sprache', Sprache.tausch); an('#sprache0', Sprache.tausch); an('#laufen', () => { stand.selbst = !stand.selbst; W.zielE=null;W.zielFest=0;Eingabe.stick=null; Eingabe.stickBild(); Eingabe.zeig(); if(!imDorf8())W.tafel = 0; Anzeige.wegeZu(); Anzeige.still(); Anzeige.einst(); }); an('#pbaum', () => Anzeige.baum()); an('#pausr', () => Anzeige.ausr());
   an('#raumneu', () => { Anzeige.zurueck(); W.held.hp = stand.leben = maxLeben(); betrete(W.id, null, ...W.eintritt); }); an('#titelweg', () => zurueck8(()=>location.reload()));
   if (DATEN.bilder.i1) $('#titel').style.setProperty('--tb', `url(${DATEN.bilder.i1})`); if (DATEN.bilder.r5) $('#schluss').style.setProperty('--tb', `url(${DATEN.bilder.r5})`); await logo; if (woher === 'pause' && da) { los(false); kleideVor(); male(G2); Anzeige.pause(true); } document.body.classList.add('bereit'); requestAnimationFrame(lauf);
 })();
 </script><style>#updban{position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;gap:8px;align-items:center;font:13px Georgia,serif;color:#efe2bd}#updban button{background:rgba(28,24,18,.9);color:#f3dcae;border:1px solid #b8924a;padding:5px 10px;border-radius:4px;cursor:pointer;font:inherit}#updban span{background:rgba(20,18,14,.85);padding:4px 8px;border-radius:4px;border:1px solid #5c4c30;opacity:.85}</style><script>
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
-  const de=()=>typeof SPRACHE!=='undefined'&&SPRACHE==='de',V='f2112ecd8b';
+  const de=()=>typeof SPRACHE!=='undefined'&&SPRACHE==='de',V='b1d2306355';
   let bar,btn,txt,reg,reloadNow=false;
   const ui=()=>{if(bar)return;bar=document.createElement('div');bar.id='updban';txt=document.createElement('span');txt.textContent='v '+V.slice(0,7);btn=document.createElement('button');btn.textContent=de()?'Update prüfen':'Check update';btn.onclick=()=>pruef(true);bar.append(txt,btn);document.body.append(bar);const vis=()=>{const t=document.getElementById('titel');bar.style.display=!t||!t.hidden?'flex':'none';};new MutationObserver(vis).observe(document.getElementById('titel')||document.body,{attributes:true,attributeFilter:['hidden']});vis();};
   const sag=(m,bereit)=>{ui();txt.textContent=m;if(bereit){btn.dataset.ready='1';bar.style.display=document.getElementById('titel')?.hidden?'none':'flex';btn.textContent=de()?'Neu laden':'Reload now';btn.onclick=()=>{if(document.getElementById('titel')?.hidden)return zurueck8(()=>location.reload());location.reload();};}};
