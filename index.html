@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#16211a"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Morgenrot"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex"><meta name="morgenrot-build" content="80e52593d1"><title>Morgenrot</title><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#16211a"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Morgenrot"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex"><link rel="preload" as="image" href="./media/22a59951a0fce4965135e09a.webp"><meta name="morgenrot-build" content="4208f421e8"><title>Morgenrot</title><style>
 :root{--g:#ffe08a;--h:#f6ead0;--d:#1c1518;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:#16211a;color:var(--h);font-family:Georgia,"Times New Roman",serif;touch-action:none;user-select:none;-webkit-user-select:none}
 #panorama,#bild{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%)}#panorama{pointer-events:none}#bild{image-rendering:pixelated}#flaeche{position:fixed;inset:0;touch-action:none}
@@ -36,6 +36,8 @@ button{font:inherit;color:var(--h);background:#3b2a22;border:2px solid #b08a4a;p
 .kn{transition:opacity .2s}.duenn .kn{opacity:.62}
 .bossNah.duenn .kn:not(:active){opacity:.36;background-color:transparent}
 .bossNah.duenn .kn:active{opacity:.8}.touch.waehlt #k-hieb,.touch.waehlt #k-rolle,.touch.waehlt #k-waffe,.touch.waehlt #k-z0,.touch.waehlt #k-z1,.touch.waehlt #k-z2{visibility:hidden}.neuling #k-hieb::after,.neuling #k-rolle::after{content:attr(aria-label);position:absolute;bottom:-1.5em;left:50%;transform:translateX(-50%);font-size:14px;color:#fff6dc;text-shadow:0 1px 0 #000,0 0 4px #000,0 0 4px #000}
+#bildfehler{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1em;gap:14px;background:#0b1425e6;color:#ffedc5;z-index:10001}
+#bildfehler button,#logo button{min-height:44px;background:#19393e;color:#ffe08a;border:1px solid #edc681;border-radius:5px;font:18px Georgia,serif;padding:6px 16px}
 #logo{position:fixed;inset:0;z-index:50;background:#0e120e;display:flex;align-items:center;justify-content:center;transition:opacity .4s}#logo.weg{opacity:0}#logo svg{width:min(64vw,900px);height:auto;overflow:visible;visibility:hidden}#logo.da svg{visibility:visible}
 /* Brass edging, painted icons and compact navigation shared across the field menus. */
 :root{--gold6:#edc681;--line6:#926e45;--panel6:#141b27;--ink6:#f8eed9}
@@ -487,7 +489,13 @@ body:not(.bereit) :is(#titel,#updban){visibility:hidden}
  @keyframes aufgang{from{opacity:.55;transform:translateY(7px)}}
  @keyframes schein{from{opacity:.55;transform:scaleX(.63)}to{opacity:1;filter:drop-shadow(0 0 5px #ffae45)}}
 }
-</style></head><body><div id="logo" aria-label="JaJa Games"><svg xmlns="http://www.w3.org/2000/svg" width="857" height="150" viewBox="0 0 857 150"><title>JaJa Games</title><g transform="translate(22 22)"><g fill="none" stroke-width="29" stroke-linecap="round"><path stroke="#b0a1ff" d="M75 59C73 90 107 99 124 69L159 9"/><path stroke="#ffffff" d="M16 54C7 83 46 100 64 68L96 14"/></g><path d="M20 14H42M31 3V25" stroke="#b0a1ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(198 14)"><g fill="#ffffff"><g transform="rotate(-3 58 40)"><path fill-rule="evenodd"  d="M0 46C0 36 16 34 18 45C20 59 36 56 36 44V8C36 -4 55 -4 55 8V44C55 81 0 80 0 46ZM62 45C62 9 116 6 116 45V63C116 74 101 74 100 66C85 80 62 68 62 45ZM79 45C79 61 100 61 100 45C100 29 79 29 79 45Z"/></g><g transform="translate(121 -3) rotate(2 58 40)"><path fill-rule="evenodd"  d="M0 46C0 36 16 34 18 45C20 59 36 56 36 44V8C36 -4 55 -4 55 8V44C55 81 0 80 0 46ZM62 45C62 9 116 6 116 45V63C116 74 101 74 100 66C85 80 62 68 62 45ZM79 45C79 61 100 61 100 45C100 29 79 29 79 45Z"/></g></g><g transform="translate(265 0)"><g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="9.5" stroke-linejoin="round"><g transform="translate(0 0)"><path fill-rule="evenodd"  d="M63 18C47 -14 0 -3 0 35C0 83 66 82 66 38H35"/></g><g transform="translate(83 0)"><path fill-rule="evenodd"  d="M49 17V70M49 44C49 8 0 8 0 44C0 80 49 80 49 44Z"/></g><g transform="translate(149 0)"><path fill-rule="evenodd"  d="M0 17V70M0 39C0 11 39 8 39 37V70M39 39C39 11 78 8 78 37V70"/></g><g transform="translate(244 0)"><path fill-rule="evenodd"  d="M47 58C35 80 0 73 0 44C0 9 49 7 49 43H0"/></g><g transform="translate(309 0)"><path fill-rule="evenodd"  d="M39 30C35 11 2 13 2 29C2 47 40 38 40 56C40 74 5 76 0 57"/></g></g></g></g></g></svg></div><canvas id="panorama" aria-hidden="true"></canvas><canvas id="bild"></canvas><div id="flaeche"></div><div id="stick" hidden><i></i></div>
+.hoch.touch #updban{display:none}
+#updban[data-state=failed] span{color:#ffdcbe;border-color:#dc9159}
+#updban button:disabled{opacity:.68}
+#logo.direkt strong,#logo.direkt span,#logo.direkt svg{visibility:hidden}
+#logo.direkt:has(button) span{visibility:visible}
+#logo.direkt{background:linear-gradient(180deg,#0b142652,#0a14211a 37%,#070f20db 86%),var(--motiv) center 30%/cover}
+#logo{--motiv:url("./media/22a59951a0fce4965135e09a.webp")}</style></head><body><div id="logo" aria-label="JaJa Games"><svg xmlns="http://www.w3.org/2000/svg" width="857" height="150" viewBox="0 0 857 150"><title>JaJa Games</title><g transform="translate(22 22)"><g fill="none" stroke-width="29" stroke-linecap="round"><path stroke="#b0a1ff" d="M75 59C73 90 107 99 124 69L159 9"/><path stroke="#ffffff" d="M16 54C7 83 46 100 64 68L96 14"/></g><path d="M20 14H42M31 3V25" stroke="#b0a1ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(198 14)"><g fill="#ffffff"><g transform="rotate(-3 58 40)"><path fill-rule="evenodd"  d="M0 46C0 36 16 34 18 45C20 59 36 56 36 44V8C36 -4 55 -4 55 8V44C55 81 0 80 0 46ZM62 45C62 9 116 6 116 45V63C116 74 101 74 100 66C85 80 62 68 62 45ZM79 45C79 61 100 61 100 45C100 29 79 29 79 45Z"/></g><g transform="translate(121 -3) rotate(2 58 40)"><path fill-rule="evenodd"  d="M0 46C0 36 16 34 18 45C20 59 36 56 36 44V8C36 -4 55 -4 55 8V44C55 81 0 80 0 46ZM62 45C62 9 116 6 116 45V63C116 74 101 74 100 66C85 80 62 68 62 45ZM79 45C79 61 100 61 100 45C100 29 79 29 79 45Z"/></g></g><g transform="translate(265 0)"><g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="9.5" stroke-linejoin="round"><g transform="translate(0 0)"><path fill-rule="evenodd"  d="M63 18C47 -14 0 -3 0 35C0 83 66 82 66 38H35"/></g><g transform="translate(83 0)"><path fill-rule="evenodd"  d="M49 17V70M49 44C49 8 0 8 0 44C0 80 49 80 49 44Z"/></g><g transform="translate(149 0)"><path fill-rule="evenodd"  d="M0 17V70M0 39C0 11 39 8 39 37V70M39 39C39 11 78 8 78 37V70"/></g><g transform="translate(244 0)"><path fill-rule="evenodd"  d="M47 58C35 80 0 73 0 44C0 9 49 7 49 43H0"/></g><g transform="translate(309 0)"><path fill-rule="evenodd"  d="M39 30C35 11 2 13 2 29C2 47 40 38 40 56C40 74 5 76 0 57"/></g></g></g></g></g></svg></div><canvas id="panorama" aria-hidden="true"></canvas><canvas id="bild"></canvas><div id="flaeche"></div><div id="stick" hidden><i></i></div>
 <button class="kn" id="k-hieb" aria-label="Angriff"><svg viewBox="0 0 24 24" fill="none" stroke="#f6ead0" stroke-width="2.2"><path d="M20 3 9 14M6 11l7 7M8 16l-4 4"/></svg></button><button class="kn" id="k-rolle" aria-label="Ausweichen"><svg viewBox="0 0 24 24" fill="none" stroke="#f6ead0" stroke-width="2.4"><path d="M2 7h5M1 12h6M2 17h5M10 5l6 7-6 7M16 5l6 7-6 7"/></svg></button><button class="kn" id="k-z0" aria-label="Erster Zauber" hidden></button><button class="kn" id="k-z1" aria-label="Zweiter Zauber" hidden></button><button class="kn" id="k-z2" aria-label="Zauber wechseln" hidden></button><button class="kn" id="k-waffe" aria-label="Waffe wechseln"><canvas width="64" height="52"></canvas></button><button class="kn" id="k-ausr" aria-label="Ausrüstung"><svg viewBox="0 0 24 24" fill="none" stroke="#ffe08a" stroke-width="2.2"><path d="M4 20 14 10M12 5l7 7M14 3l7 7-3 1-5-5z"/></svg></button><button class="kn" id="k-baum" aria-label="Drachenzeichen"><svg viewBox="0 0 24 24" fill="#ffe08a"><path d="M12 2l5 10-5 10-5-10z"/></svg></button><button class="kn" id="k-pause" aria-label="Pause"><svg viewBox="0 0 24 24" stroke="#f6ead0" stroke-width="4"><path d="M8 5v14M16 5v14"/></svg></button>
 <div id="ort"></div><div id="text" role="status"></div><div id="fund" role="status"><b></b><span></span></div><div id="hilfe">Veit läuft von allein.<br><kbd>J</kbd>Angriff, halten lädt auf<br><kbd>K</kbd>Ausweichen<br>Knapp ausweichen öffnet den Konter.</div>
 <div id="wahl" hidden><p id="wahllohn"></p><div id="wahlwege"></div><div class="reihe"><button id="wausr">Ausrüstung</button><button id="wbaum">Drachenzeichen</button><button id="wwaffen">Waffen</button></div></div>
@@ -509,7 +517,7 @@ body:not(.bereit) :is(#titel,#updban){visibility:hidden}
 // Only the installable version has a service worker. Keep the offline copy playable
 // if the network is slow, missing, or a new release is still being published.
 window.Morgenstart = async function(woher) {
-  const build='80e52593d1', de=document.documentElement.lang==='de';
+  const build='4208f421e8', de=document.documentElement.lang==='de';
   const logo=document.getElementById('logo'), title=document.getElementById('titel');
   const label=document.createElement('span'), name=document.createElement('strong');
   name.textContent='Morgenrot';
@@ -517,7 +525,6 @@ window.Morgenstart = async function(woher) {
   label.textContent=de?'Spiel wird geladen …':'Loading game…';
   logo.setAttribute('aria-label','Morgenrot');
   logo.append(name,label);
-  logo.style.setProperty('--motiv','url("'+DATEN.bilder.i1+'")');
   logo.classList.add('da');
   const key='morgenrot-start';
   let returning=false;
@@ -538,22 +545,61 @@ window.Morgenstart = async function(woher) {
   new MutationObserver(visibility).observe(title,{attributes:true,attributeFilter:['hidden']});
   visibility();
   const version='v '+build.slice(0,7);
-  info.textContent=version;
-  btn.textContent=de?'Update prüfen':'Check update';
-
+  const text=(a,b)=>de?a:b;
+  const normal=text('Update prüfen','Check update'),again=text('Erneut versuchen','Retry');
   let checking=!!sw.controller&&!returning&&!woher&&navigator.onLine;
-  let finish,reg,ready=false,reloading=false;
+  let finish,reg,ready=false,reloading=false,manual=false,watching,requesting=false;
   const gate=new Promise(resolve=>{finish=resolve});
   const release=()=>{if(!reloading){checking=false;finish()}};
-  if(checking)label.textContent=de?'Version wird geprüft …':'Checking for updates…';
-  else release();
+  if(checking)label.textContent=text('Version wird geprüft …','Checking for updates…');
   const timeout=setTimeout(release,4000);
-  const identify=()=>sw.controller?.postMessage('morgenrot-build');
+  if(!checking)release();
+  info.setAttribute('role','status');
+
+  let watchdog;
+  function show(state,message,action=normal){
+    clearTimeout(watchdog);
+    bar.dataset.state=state;
+    info.textContent=message;
+    btn.textContent=action;
+    btn.disabled=state==='download'||state==='checking';
+    if(btn.disabled)watchdog=setTimeout(()=>failed(),state==='checking'?15000:180000);
+  }
+  function failed(){
+    if(ready)return;
+    const message=sw.controller&&reg?.active&&watching?.state==='redundant'
+      ? text('Update fehlgeschlagen','Update failed')
+      : text('Offline-Download fehlgeschlagen','Offline download failed');
+    show('failed',message,again);
+    release();
+  }
+  function downloading(){
+    if(ready)return;
+    const message=sw.controller&&reg?.installing?text('Update wird geladen …','Downloading update…'):
+      text('Offline-Download …','Saving offline…');
+    show('download',message);
+    if(checking)label.textContent=message;
+  }
+  function identify(){
+    if(!sw.controller){failed();return}
+    sw.controller.postMessage('morgenrot-build');
+  }
   sw.addEventListener('controllerchange',identify);
   sw.addEventListener('message',e=>{
-    if(e.source!==sw.controller||!e.data?.build||reloading)return;
+    if(e.source!==sw.controller||!e.data?.build||reloading||ready)return;
     const target=e.data.build;
-    if(target===build){release();return}
+    if(target===build){
+      if(reg?.installing||reg?.waiting)return;
+      release();
+      if(!e.data.offline){sw.controller.postMessage({prepare:build});return}
+      if(e.data.offline==='failed'){failed();return}
+      if(e.data.offline==='loading'){downloading();return}
+      const status=manual?text('Aktuell ','Up to date ')+build.slice(0,7):
+        version+' · '+(navigator.onLine?text('Offline bereit','Offline ready'):'Offline');
+      show('offline',status);
+      manual=false;
+      return;
+    }
     const reload=()=>{
       if(title.hidden||reloading)return;
       reloading=true;
@@ -561,46 +607,54 @@ window.Morgenstart = async function(woher) {
       location.reload();
     };
     if(checking){reload();return}
-    // An update finishing after the deadline must never interrupt the menu or play.
     ready=true;
-    info.textContent=de?'Update bereit':'Update ready';
+    show('update',text('Update bereit','Update ready'),text('Neu laden','Reload now'));
     btn.dataset.ready='1';
-    btn.textContent=de?'Neu laden':'Reload now';
     btn.onclick=reload;
   });
-  const watch=worker=>{
-    if(!worker||!sw.controller)return;
-    info.textContent=de?'Update wird geladen …':'Downloading update…';
-    if(checking)label.textContent=info.textContent;
-    worker.addEventListener('statechange',()=>{
-      if(worker.state==='redundant'&&!ready){info.textContent=version;release()}
-    });
-  };
-  async function check(manual){
-    if(ready||!reg)return;
-    if(!navigator.onLine){info.textContent='Offline';release();return}
-    if(manual)info.textContent=de?'Prüfe …':'Checking…';
+  function watch(worker){
+    if(!worker||watching===worker||ready)return;
+    watching=worker;
+    downloading();
+    // Activation is reported by controllerchange after clients.claim().
+    const changed=()=>{
+      if(worker.state==='redundant'&&watching===worker)failed();
+    };
+    worker.addEventListener('statechange',changed);
+    changed();
+  }
+  async function check(man=false){
+    if(ready||(requesting&&btn.disabled))return;
+    if(reg?.installing){downloading();watch(reg.installing);return}
+    manual=man&&bar.dataset.state!=='failed';
+    requesting=true;
+    show('checking',text('Prüfe …','Checking…'));
     try{
-      await reg.update();
-      if(reg.installing||reg.waiting||reg.active?.state==='activating')return;
-      if(manual&&!ready)info.textContent=(de?'Aktuell ':'Up to date ')+build.slice(0,7);
+      if(!reg||(!reg.active&&!reg.installing&&!reg.waiting)){
+        reg=await sw.register('./sw.js',{updateViaCache:'none'});
+        reg.addEventListener('updatefound',()=>watch(reg.installing));
+      }
+      if(reg.installing||reg.waiting){watch(reg.installing||reg.waiting);return}
+      if(reg.active?.state==='activating'){watch(reg.active);return}
+      if(!reg.active){failed();return}
+      if(navigator.onLine)await reg.update();
+      if(reg.installing||reg.waiting){watch(reg.installing||reg.waiting);return}
+      if(reg.active?.state==='activating'){watch(reg.active);return}
       identify();
     }catch{
-      if(!ready)info.textContent=manual?(de?'Prüfung fehlgeschlagen':'Check failed'):version;
-      release();
-    }
+      if(!navigator.onLine&&sw.controller)identify();
+      else failed();
+    }finally{requesting=false}
   }
   btn.onclick=()=>check(true);
-  sw.register('./sw.js',{updateViaCache:'none'}).then(r=>{
-    reg=r;
-    r.addEventListener('updatefound',()=>watch(r.installing));
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false)});
-    if(r.installing)watch(r.installing);
-    else if(!r.waiting&&r.active?.state!=='activating')check(false);
-  }).catch(()=>{bar.remove();release()});
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&!btn.disabled&&bar.dataset.state!=='failed')check();
+  });
+  addEventListener('online',()=>{if(!btn.disabled)check()});
+  check();
   await gate;
   clearTimeout(timeout);
-  label.textContent=de?'Spiel wird geladen …':'Loading game…';
+  label.textContent=text('Spiel wird geladen …','Loading game…');
   await delay;
 };
 </script><script>'use strict';
@@ -2989,6 +3043,51 @@ const Bild = { atlas: {}, weiss: {}, grau: {} };
 function flaeche(b, h) { const c = document.createElement('canvas'); c.width = b; c.height = h; return [c, c.getContext('2d', { willReadFrequently: false })]; }
 function kippbild(im, farbe) { const [c, g] = flaeche(im.width, im.height); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = farbe; g.fillRect(0, 0, c.width, c.height); return c; }
 function graubild(im) { const [c, g] = flaeche(im.width, im.height); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, c.width, c.height), p = d.data; for (let i = 0; i < p.length; i += 4) { const h = p[i] * .3 + p[i + 1] * .5 + p[i + 2] * .2; p[i] = h * .98 + 6; p[i + 1] = h * .94 + 5; p[i + 2] = h * .88 + 10; } g.putImageData(d, 0, 0); return c; }
+// Keep failed preloads quiet until the player actually needs that room.
+function ladeBild7(im,url){
+  return new Promise((resolve,reject)=>{
+    let tries=0,timer;
+    const stop=()=>{clearTimeout(timer);im.onload=im.onerror=null};
+    const load=()=>{
+      im.onload=()=>{stop();resolve(im)};
+      im.onerror=()=>{
+        stop();
+        if(++tries<3&&navigator.onLine)setTimeout(load,300*tries);
+        else reject(new Error('Bild fehlt'));
+      };
+      timer=setTimeout(()=>{const fail=im.onerror;stop();im.removeAttribute('src');fail()},30000);
+      im.src=url;
+    };
+    load();
+  });
+}
+
+function panoramaLaden7(name){
+  const im=new Image();
+  im.decoding='async';
+  Bild.atlas[name]=im;
+  ladeBild7(im,DATEN.bilder[name]).catch(()=>{im.fehlt=true});
+}
+
+function panoramaFehlt7(name){
+  if($('#bildfehler'))return;
+  const panel=document.createElement('div'),msg=document.createElement('span'),retry=document.createElement('button');
+  panel.id='bildfehler';
+  panel.setAttribute('role','alert');
+  msg.textContent=kt('Landschaft fehlt. Bitte Verbindung prüfen.','Scenery unavailable. Check your connection.');
+  retry.textContent=kt('Erneut versuchen','Retry');
+  const again=()=>{
+    removeEventListener('online',again);
+    panel.remove();
+    Eingabe.leeren();
+    panoramaLaden7(name);
+  };
+  retry.onclick=again;
+  addEventListener('online',again);
+  panel.append(msg,retry);
+  document.body.append(panel);
+  retry.focus({preventScroll:true});
+}
 async function bilderLaden(Q) {
   // Decode the embedded movie only if its scene is actually played.
   Bild.filme = {};
@@ -3003,9 +3102,9 @@ async function bilderLaden(Q) {
     }});
   }
   // The trip spans 72 locations. Keep only the current route and its exits hot.
-  await Promise.all(Object.entries(Q.bilder).filter(([n])=>!raumBild7.test(n)).map(([n,u])=>new Promise((resolve,reject)=>{
-    const im=new Image();im.onload=()=>{Bild.atlas[n]=im;resolve()};im.onerror=reject;im.src=u;
-  })));
+  await Promise.all(Object.entries(Q.bilder).filter(([n])=>!raumBild7.test(n)).map(async ([n,u])=>{
+    Bild.atlas[n]=await ladeBild7(new Image(),u);
+  }));
   Bild.tab=Q.tabellen;
   for(const n of Object.keys(Q.tabellen)){
     if(/^(h-|d-|griffe|koepfe|platten|symbole)/.test(n))continue;
@@ -3021,7 +3120,7 @@ function landschaft7(R){
     geladen7.delete(n);delete Bild.atlas[n];delete Bild.grau[n];delete vorne[n];
   }
   for(const n of keep)if(!geladen7.has(n)){
-    const im=new Image();im.decoding='async';im.src=DATEN.bilder[n];Bild.atlas[n]=im;geladen7.add(n);
+    panoramaLaden7(n);geladen7.add(n);
   }
   return Bild.atlas[R.bild];
 
@@ -9556,7 +9655,7 @@ function panoramaMass(k) {
 }
 function mass() { const p = devicePixelRatio || 1, b = innerWidth * p, h = innerHeight * p, k = Math.max(1, Math.round(h / 360), Math.ceil(b / 960), Math.ceil(h / 540)); W.vb = Math.min(960, Math.ceil(b / k)); W.vhoehe = Math.min(540, Math.ceil(h / k)); Flaeche.width = W.vb; Flaeche.height = W.vhoehe; Flaeche.style.width = W.vb * k / p + 'px'; Flaeche.style.height = W.vhoehe * k / p + 'px'; panoramaMass(k); W.randL = 12 + Math.ceil((parseFloat(getComputedStyle(document.body).getPropertyValue('--sl')) || 0) * p / k); const hoch = innerHeight > innerWidth, v = $('#szfilm'); document.body.classList.toggle('hoch', hoch); if (Szene.an && !v.hidden) hoch && Eingabe.touch ? v.pause() : v.ended || v.play().catch(() => {}); if (W.held) { W.kamX = klemm(W.kamX, 0, W.raum.b - W.vb); W.kamY = klemm(W.kamY, 0, 540 - W.vhoehe); } }
 let letzt = 0, rest = 0;
-function lauf(t) { requestAnimationFrame(lauf); if (W.test) return; let d = Math.min(.1, (t - letzt) / 1000); letzt = t; Ton.musik(); if (!W.held || !$('#titel').hidden) { document.body.classList.add('steht'); return; } document.body.classList.toggle('steht', !!W.pause); if (Eingabe.touch && document.body.classList.contains('hoch')) { rest = 0; if (!W.pause && !Szene.an) Anzeige.pause(true); return; } if(!Bild.atlas[W.raum.bild]?.naturalWidth){rest=0;return;} rest += d; const e = Eingabe.lies(); let n = 0; while (rest >= 1 / 60 && n++ < 6) { schritt(n === 1 ? e : { x: e.x, y: e.y, haelt: e.haelt }); rest -= 1 / 60; } if (n === 0) for (const k of ['hieb', 'rolle', 'zauber', 'wechsel']) if (e[k]) Eingabe.druck[k] = e[k]; male(G2); kunstUI(); }
+function lauf(t) { requestAnimationFrame(lauf); if (W.test) return; let d = Math.min(.1, (t - letzt) / 1000); letzt = t; Ton.musik(); if (!W.held || !$('#titel').hidden) { document.body.classList.add('steht'); return; } document.body.classList.toggle('steht', !!W.pause); if (Eingabe.touch && document.body.classList.contains('hoch')) { rest = 0; if (!W.pause && !Szene.an) Anzeige.pause(true); return; } const hintergrund=Bild.atlas[W.raum.bild]; if(!hintergrund?.naturalWidth){rest=0;if(hintergrund?.fehlt)panoramaFehlt7(W.raum.bild);return;} rest += d; const e = Eingabe.lies(); let n = 0; while (rest >= 1 / 60 && n++ < 6) { schritt(n === 1 ? e : { x: e.x, y: e.y, haelt: e.haelt }); rest -= 1 / 60; } if (n === 0) for (const k of ['hieb', 'rolle', 'zauber', 'wechsel']) if (e[k]) Eingabe.druck[k] = e[k]; male(G2); kunstUI(); }
 const hilfe = () => Eingabe.zeig();
 function los(neu) { Ton.start(); Ton.wach(); if(neu)neuerStand(); else {
     const {leicht,schwer}=stand;
@@ -9583,7 +9682,20 @@ function los(neu) { Ton.start(); Ton.wach(); if(neu)neuerStand(); else {
 const neuesSpiel = () => { W.halt = 1; /* der alte Stand bleibt, bis der Vorspann vorbei ist */ los(true); kleideVor(); Szene.spiele(Szenen.vorspann(), () => { W.halt = 0; speichern(); betrete(1); hilfe(); }, true); };
 (async () => {
   Sprache.seite();
-  const woher = Sprache.woher(), logo = window.Morgenstart ? window.Morgenstart(woher) : woher ? $('#logo').remove() : Logo.zeig(); neuerStand(); await bilderLaden(DATEN); mass(); addEventListener('resize', mass); Eingabe.start(); const grob = matchMedia('(pointer:coarse)').matches, da = laden(); $('#weiter').hidden = !da; if (!da) stand.leicht = grob;
+  const woher = Sprache.woher(), logo = window.Morgenstart ? window.Morgenstart(woher) : woher ? $('#logo').remove() : Logo.zeig(); neuerStand();
+  try{await bilderLaden(DATEN)}
+  catch(error){
+    if(!window.Morgenstart)throw error;
+    await logo;
+    const label=$('#logo span'),retry=document.createElement('button');
+    label.textContent=kt('Bild fehlt. Bitte Verbindung prüfen.','Image unavailable. Check your connection.');
+    retry.textContent=kt('Neu laden','Reload');
+    retry.onclick=()=>location.reload();
+    $('#logo').append(retry);
+    retry.focus({preventScroll:true});
+    return;
+  }
+  mass(); addEventListener('resize', mass); Eingabe.start(); const grob = matchMedia('(pointer:coarse)').matches, da = laden(); $('#weiter').hidden = !da; if (!da) stand.leicht = grob;
   W.test = 1; const alt = JSON.parse(JSON.stringify(stand)); betrete(1); W.test = 0; for (const k in stand) delete stand[k]; Object.assign(stand, alt); W.gegner = []; clearTimeout(Anzeige.tt); $('#text').classList.remove('da'); $('#ort').classList.remove('da'); if (grob) Eingabe.touch = true; Eingabe.zeig(); Anzeige.einst();
   const an = (q, f) => { $(q).onclick = f; }, leicht = () => { gradWechsel(); Anzeige.einst(); };
   sicherStart7(da); an('#neu', neuFragen7); an('#weiter', () => { los(false); kleideVor(); hilfe(); }); an('#nochmal', neuFragen7); an('#bleiben', () => {
