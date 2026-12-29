@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#16211a"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Morgenrot"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex"><link rel="preload" as="image" href="./media/22a59951a0fce4965135e09a.webp"><meta name="morgenrot-build" content="4208f421e8"><title>Morgenrot</title><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#16211a"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Morgenrot"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex"><link rel="preload" as="image" href="./media/22a59951a0fce4965135e09a.webp"><meta name="morgenrot-build" content="b205a931e2"><title>Morgenrot</title><style>
 :root{--g:#ffe08a;--h:#f6ead0;--d:#1c1518;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:#16211a;color:var(--h);font-family:Georgia,"Times New Roman",serif;touch-action:none;user-select:none;-webkit-user-select:none}
 #panorama,#bild{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%)}#panorama{pointer-events:none}#bild{image-rendering:pixelated}#flaeche{position:fixed;inset:0;touch-action:none}
@@ -102,6 +102,31 @@ button.ikone6:before{content:'';display:inline-block;width:var(--size6,30px);hei
 #kunstLeiste button.warte span{position:absolute;color:white;font:bold 16px Georgia;text-shadow:0 1px 3px black}
 #kunstLeiste button.ikone6:before{width:70%;height:70%}
 #k-ausr,#k-baum{--size6:30px}
+/* Der erste freie Punkt erklärt die Aktion im Knopf selbst. */
+body:has(#k-baum.erstes){--zeichenPlatz:clamp(100px,20vw,132px)}
+body.zeichenBoss:has(#k-baum.erstes){--zeichenPlatz:0px}
+body:has(#k-baum.erstes) #ort{top:max(60px,13vh)}
+@media(max-width:520px){
+ body:not(.zeichenBoss):has(#k-baum.erstes){--zeichenPlatz:100px}
+ body:not(.zeichenBoss) #k-baum.erstes:before{display:none}
+ body:not(.steht,.zeichenBoss) #k-baum.neu.erstes:after{font-size:13px;padding-right:16px}
+ body.touch #text{min-width:min(36vw,165px)}
+}
+body:has(#k-baum.erstes) #k-ausr{right:calc(120px + var(--sr) + var(--zeichenPlatz))}
+body:has(#k-baum.erstes) #beutel8{right:calc(174px + var(--sr) + var(--zeichenPlatz))}
+body:not(.steht) #k-baum.neu.erstes,#baum #bfuss #blernen{
+ background:linear-gradient(#fff0b1,#ffc45e);color:#311c10;border:2px solid #fff4c4;text-shadow:none;
+ box-shadow:0 2px 0 #79401a,0 3px 6px #110b0bbb;font:bold clamp(13px,2.1vw,15px)/1.07 Georgia,serif}
+body:not(.steht,.zeichenBoss) #k-baum.neu.erstes{width:calc(44px + var(--zeichenPlatz));border-radius:14px;gap:2px;padding:0 5px}
+#k-baum.erstes:before{order:1}
+body:not(.zeichenBoss) #k-baum.erstes:after{content:attr(data-aktion);white-space:normal;pointer-events:none}
+#k-baum .zeichenZahl{display:none}
+#k-baum.neu .zeichenZahl,#lager6 #pbaum.neu:after{
+ display:grid;place-items:center;position:absolute;right:-5px;top:-6px;padding:0 4px;box-sizing:border-box;
+ min-width:22px;height:22px;border-radius:12px;background:#781f23;color:#fff4c4;border:2px solid #ffdf86;
+ font:bold 14px/1 system-ui;text-shadow:none;pointer-events:none}
+#lager6 #pbaum.neu:after{content:attr(data-frei);right:3px;top:3px}
+#baum #bfuss #blernen{white-space:pre;min-height:44px;padding:4px 10px}
 #szene #szkasten{border:1px solid #b68b53;background:#101a28f2;border-radius:6px}
 @media(max-height:360px){#titel .reihe{margin-top:3vh}#titel .reihe button{padding:5px 8px;font-size:13px}#pause #ps-kunst section button{min-height:26vh}#ps-plan aside{font-size:13px}#pause #ps-haupt{height:92vh}}
 
@@ -517,7 +542,7 @@ body:not(.bereit) :is(#titel,#updban){visibility:hidden}
 // Only the installable version has a service worker. Keep the offline copy playable
 // if the network is slow, missing, or a new release is still being published.
 window.Morgenstart = async function(woher) {
-  const build='4208f421e8', de=document.documentElement.lang==='de';
+  const build='b205a931e2', de=document.documentElement.lang==='de';
   const logo=document.getElementById('logo'), title=document.getElementById('titel');
   const label=document.createElement('span'), name=document.createElement('strong');
   name.textContent='Morgenrot';
@@ -3366,8 +3391,9 @@ function kopfzeile(g) {
   const v = stand.stufe > 1 ? ZIEL[stand.stufe - 2] : 0, e = stand.stufe >= ZIEL.length ? 1 : klemm((stand.ep - v) / (ZIEL[stand.stufe - 1] - v), 0, 1); g.fillStyle = '#1c1518'; g.fillRect(x - 3, y + 14, B + 6, 6); g.fillStyle = '#4b3a28'; g.fillRect(x - 2, y + 15, B + 4, 4); g.fillStyle = '#ffcf5a'; g.fillRect(x - 2, y + 15, Math.round((B + 4) * e), 4);
   if (stand.zauber.length) for (let i = 0; i < glutMax(); i++) { const X = x + 7 + i * 20, Y = y + 33, k = klemm(stand.glut - i, 0, 1), F = Element[elVon(stand.slot[0])]?.f || Element.glut.f; raute(g, X, Y, 9, W.leer % 6 > 2 ? '#fff' : '#1c1518'); raute(g, X, Y, 7, '#3a2c2a'); g.fillStyle = k >= 1 ? F[1] : F[0]; for (let q = -7; q <= 7; q++) if (q > 7 - k * 15) { const w = 7 - Math.abs(q); g.fillRect(X - w, Y + q, w * 2 + 1, 1); } if (k >= 1) raute(g, X - 2, Y - 2, 2, F[2]); }
 
-  if (stand.punkte > 0 && W.zeit % 60 < 42) { raute(g, x + B + 14, y + 6, 7, '#1c1518'); raute(g, x + B + 14, y + 6, 5, '#ffe08a'); }
-  const M = W.gegner.find(e => (e.regel.boss || e.regel.zwischen) && !e.tot); if (M && M.zu !== 'auf') { const L = x + B + 28, rechts = typeof Eingabe !== 'undefined' && Eingabe.touch ? Math.ceil((230+W.randL)*W.vb/innerWidth) : 14, B2 = Math.max(70,Math.min(300, W.vb - L - rechts)), X = Math.round(Math.max(L,Math.min(W.vb-rechts-B2,(W.vb-B2)/2))), Y = 14; { const B = B2; rahmen(X, Y, B, 7); g.fillStyle = '#d9c79a'; g.fillRect(X, Y, Math.round(B * M.hp / M.max), 7); g.fillStyle = '#fff8e0'; g.fillRect(X, Y + 1, Math.round(B * M.hp / M.max), 2); if (W.namenszug > W.zeit) return; g.font = 'bold 10px Verdana, sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#241a1c'; g.strokeText(Namen[M.art], X + B / 2, Y + 20); g.fillStyle = '#f6ead0'; g.fillText(Namen[M.art], X + B / 2, Y + 20); } }
+  const M = W.gegner.find(e => (e.regel.boss || e.regel.zwischen) && !e.tot);
+  if (typeof document !== 'undefined') document.body.classList.toggle('zeichenBoss', !!M);
+  if (M && M.zu !== 'auf') { const L = x + B + 28, rechts = typeof Eingabe !== 'undefined' && (Eingabe.touch || stand.punkte > 0) ? Math.ceil((230+W.randL)*W.vb/innerWidth) : 14, B2 = Math.max(70,Math.min(300, W.vb - L - rechts)), X = Math.round(Math.max(L,Math.min(W.vb-rechts-B2,(W.vb-B2)/2))), Y = 14; { const B = B2; rahmen(X, Y, B, 7); g.fillStyle = '#d9c79a'; g.fillRect(X, Y, Math.round(B * M.hp / M.max), 7); g.fillStyle = '#fff8e0'; g.fillRect(X, Y + 1, Math.round(B * M.hp / M.max), 2); if (W.namenszug > W.zeit) return; g.font = 'bold 10px Verdana, sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#241a1c'; g.strokeText(Namen[M.art], X + B / 2, Y + 20); g.fillStyle = '#f6ead0'; g.fillText(Namen[M.art], X + B / 2, Y + 20); } }
 }
 
 
@@ -3685,7 +3711,22 @@ const Anzeige = {
   duenn(kx, ky) { if (!Eingabe.touch) return; for (const i of [0, 1]) if (stand.slot[i]) $('#k-z' + i).classList.toggle('leer', stand.glut < Zauber[stand.slot[i]][1] - .001 && !hat('opfer')); const k = innerWidth / W.vb, u = [W.held, ...W.gegner.filter(e => !e.tot)].some(e => { const x = (e.x - kx) * k; return (x > innerWidth - 170 || stand.selbst && x < 150) && (e.y - ky) * k > innerHeight * .42; }); document.body.classList.toggle('duenn', u);
     document.body.classList.toggle('bossNah',u&&W.gegner.some(e=>!e.tot&&(e.regel.boss||e.regel.zwischen)&&
       ((e.x-kx)*k>innerWidth-205||(e.x-kx)*k<165)&&(e.y-ky)*k>innerHeight*.38)); },
-  punkte() { $('#k-baum').classList.toggle('neu', stand.punkte > 0 && lernbare().length > 0); $('#k-ausr').classList.toggle('neu', this.moeglich() > 0); },
+  punkte() {
+    const frei = stand.punkte > 0 && lernbare().length ? stand.punkte : 0;
+    const erstes = frei > 0 && !stand.zeichen.length;
+    const aktion = kt('Drachenzeichen ausgeben','Spend Dragon Marks');
+    const label = frei ? aktion + ' · ' + frei : kt(_s('Drachenzeichen'),'Dragon Marks');
+    for (const b of [$('#k-baum'), $('#pbaum')]) {
+      b.classList.toggle('neu', !!frei);
+      b.setAttribute('aria-label', label);
+      b.dataset.frei = String(frei);
+    }
+    const baum = $('#k-baum');
+    baum.querySelector('.zeichenZahl').textContent = frei ? String(frei) : '';
+    baum.classList.toggle('erstes', erstes);
+    baum.dataset.aktion = aktion + (Eingabe.touch ? '' : ' · T');
+    $('#k-ausr').classList.toggle('neu', this.moeglich() > 0);
+  },
   moeglich() { return dorfFrei8()&&[...stand.waffen, ...Object.keys(Ruestung)].filter(teilFrei).length; },
   szene(n) { if (Szene.an) return; this.wegeZu(); Szene.spiele(Szenen[n](), () => { speichern(); this.punkte(); if (n === 'morgenrot') this.schluss(); }); },
   erwache(w) {
@@ -3853,7 +3894,7 @@ const Anzeige = {
   // Pause: eine kurze Startseite, alles Weitere auf eigenen Seiten
   pause(an) {
     if (!an) return this.zurueck(); this.einst(); this.auf('#pause'); this.pseite('haupt', 1); const c = $('#pbild'), g = c.getContext('2d'), n = stand.waffe; g.clearRect(0, 0, c.width, c.height); g.imageSmoothingEnabled = false; probe(g, n, 'u', c.width / 2 + 4, 86);
-    $('#pwo').textContent = W.raum.name; $('#pwer').textContent = _s('Stufe ') + stand.stufe + ' · ' + Math.round(W.held.hp) + _s(' von ') + maxLeben() + _s(' Leben'); $('#pgabe').textContent = Object.keys(stand.erbe).map(n => Erben[n].n).join(' · '); $('#pzauber').hidden = false; $('#pbaum').classList.toggle('neu', stand.punkte > 0 && lernbare().length > 0); $('#pausr').classList.toggle('neu', this.moeglich() > 0);
+    $('#pwo').textContent = W.raum.name; $('#pwer').textContent = _s('Stufe ') + stand.stufe + ' · ' + Math.round(W.held.hp) + _s(' von ') + maxLeben() + _s(' Leben'); $('#pgabe').textContent = Object.keys(stand.erbe).map(n => Erben[n].n).join(' · '); $('#pzauber').hidden = false; this.punkte(); $('#pausr').classList.toggle('neu', this.moeglich() > 0);
   },
   pseite(n, still) { if(n==='haupt')$('#p-kunst').classList.toggle('neu8',!!stand.notiz.lesen8);this.ps = n; for (const e of document.querySelectorAll('.pseite')) e.hidden = e.id !== 'ps-' + n; if (n === 'notizen') this.notizen(); if (!still) klang('wahl'); const e = $('#ps-' + n); Menue.setze($('#pause'), e.querySelector('button')); },
   notizen(wen) {
@@ -3980,10 +4021,12 @@ const Geflecht = {
   info() {
     const K = Knoten[this.z], da = gelernt(this.z), geht = lernbar(this.z), w = K.w >= 0 ? Wege[K.w][0] : ''; const zu = da ? '' : !schwurFrei(this.z) ? _s(' Der andere Schwur dieses Wegs ist schon geleistet.') : !geht ? _s(' Noch nicht verbunden.') : !stand.punkte ? _s(' Kein freies Drachenzeichen.') : '';
     $('#btipps9').hidden=!stand.punkte||!zeichenTipps9().length;
-    $('#btipps9').textContent=kt('Weg lernen','Learn a path')+(Eingabe.touch?'':' · L');
+    $('#btipps9').textContent=kt('Wege ansehen','View paths')+(Eingabe.touch?'':' · L');
     $('#bpunkte').textContent = stand.punkte === 1 ? _s('1 Zeichen frei') : stand.punkte + _s(' Zeichen frei'); $('#bname').textContent = K.n; $('#bweg').textContent = (K.art === 'schwur' ? _s('Schwur, je Weg nur einer') : K.art === 'gross' ? _s('Fähigkeit') : K.art === 'klein' ? _s('Wert') : '') + (w ? ' · ' + w : ''); const first=K.w>=0&&Wege[K.w][2][0];
     $('#btext').textContent=K.t+zu+(first&&K.art==='klein'&&!hat(first)?' → '+Knoten[first].n:''); $('#bbild').replaceChildren(symbolBild(symbolVon(this.z), 72));
-    $('#blernen').hidden = !(stand.punkte && geht); $('#bneu').hidden = !stand.zeichen.length || imKampf(); $('#bda').hidden = !da || this.z === 'kern'; Anzeige.punkte(); this.kopfMass();
+    $('#blernen').hidden = !(stand.punkte && geht);
+    $('#blernen').textContent = kt('Lernen\n1 Zeichen','Learn\n1 mark');
+    $('#bneu').hidden = !stand.zeichen.length || imKampf(); $('#bda').hidden = !da || this.z === 'kern'; Anzeige.punkte(); this.kopfMass();
   },
   welt(e) { const r = this.c().getBoundingClientRect(); return [(e.clientX - r.x - r.width / 2) / this.k + this.x, (e.clientY - r.y - r.height / 2) / this.k + this.y]; },
   beiPunkt(x, y) { let b = null, w = 34 / Math.min(1, this.k); for (const z in Knoten) { const d = Math.hypot(Knoten[z].x - x, Knoten[z].y - y) - (Knoten[z].art === 'klein' ? 0 : 8); if (d < w) { w = d; b = z; } } return b; },
@@ -6073,6 +6116,7 @@ function bildTaste(b,i){
     page.replaceChildren(field,side);Anzeige.pseite('plan');Menue.setze($('#pause'),field.children[i]);
   }
   for(const [id,i] of Object.entries({weiter:1,neu:0,leicht0:9,sprache0:11,wausr:6,wbaum:7,wwaffen:9,'k-ausr':6,'k-baum':7}))bildTaste($('#'+id),i);
+  $('#k-baum').append(bau('span',{className:'zeichenZahl'}));
   const wahl=Anzeige.wegeAuf;
   Anzeige.wegeAuf=function(){
     wahl.call(this);
